@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login con Cambio de Estilos</title>
+    <link id="estilo" rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+    <!-- Vista del formulario -->
+    <div id="loginView">
+        <h1>Login</h1>
+        <div class="container">
+            <input type="text" id="usuario" placeholder="Usuario" required>
+            <input type="password" id="password" placeholder="Contraseña" required>
+            <button onclick="verificarLogin()">Ingresar</button>
+            <p id="mensaje"></p>
+        </div>
+    </div>
+
+    <!-- Vista principal (oculta al inicio) -->
+    <div id="mainView" style="display:none;">
+        <h1>Bienvenido</h1>
+        <p>Selecciona un estilo para esta página:</p>
+        <select id="selectorEstilo" onchange="cambiarEstilo()">
+            <option value="style1.css">Estilo 1</option>
+            <option value="style2.css">Estilo 2</option>
+            <option value="none">Sin estilo</option>
+        </select>
+        <p>Este es el contenido de la página principal.</p>
+    </div>
+
+    <script>
+        function verificarLogin() {
+            let user = document.getElementById("usuario").value;
+            let pass = document.getElementById("password").value;
+            let mensaje = document.getElementById("mensaje");
+
+            if (user === "umg" && pass === "admin") {
+                document.getElementById("loginView").style.display = "none";
+                document.getElementById("mainView").style.display = "block";
+            } else {
+                mensaje.textContent = "❌ Usuario o contraseña incorrectos.";
+                mensaje.style.color = "red";
+            }
+        }
+
+        function cambiarEstilo() {
+            let seleccion = document.getElementById("selectorEstilo").value;
+            let link = document.getElementById("estilo");
+
+            if (seleccion === "none") {
+                link.removeAttribute("href");
+            } else {
+                link.setAttribute("href", seleccion);
+            }
+        }
+    </script>
+</body>
+</html>
+
